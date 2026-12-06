@@ -11,6 +11,9 @@ import os
 ENTRY = "It's Friday and my laptop's at 3% \u2014 if I don't ship now, the fix dies with the battery."
 
 def main():
+    # Fail loudly instead of shipping an entry the gate would reject.
+    if not 1 <= len(ENTRY) <= 140 or not ENTRY.strip():
+        raise SystemExit("entry violates the 1-140 character gate")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
